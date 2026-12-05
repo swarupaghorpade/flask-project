@@ -9,4 +9,11 @@
         "name": "raksha",
         "course": "Python"
     }
+
+    {
+        "id":3,
+        "name": "kiran"
+        "course": "Aws"
+    }
 ]
+
