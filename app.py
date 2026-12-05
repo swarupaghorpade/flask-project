@@ -26,6 +26,7 @@ if MONGO_URI and MongoClient is not None:
         serverSelectionTimeoutMS=15000
     )
     db = client["flask_database"]
+    todo_collection = db["todo_items"]
     collection = db["students"]
 
 
@@ -89,3 +90,22 @@ def success():
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
+
+@app.route('/submittodoitem', methods=['POST'])
+def submit_todo_item():
+
+    itemName = request.form.get('itemName')
+    itemDescription = request.form.get('itemDescription')
+
+    if not itemName or not itemDescription:
+        return jsonify({"error": "All fields are required"}), 400
+
+    todo_collection.insert_one({
+        "itemName": itemName,
+        "itemDescription": itemDescription
+    })
+
+    return jsonify({
+        "message": "To-Do item submitted successfully"
+    }), 201
+
