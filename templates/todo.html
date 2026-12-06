@@ -1,25 +1,24 @@
-<!DOCTYPE html>
 <html>
 <head>
     <title>To-Do Page</title>
 </head>
 <body>
 
-    <h2>My To-Do List</h2>
+<form action="/submittodoitem" method="POST">
 
-    <form action="/submittodoitem" method="POST">
+    <label>Item Name:</label>
+    <input type="text" name="itemName" required>
 
-        <label>Item Name:</label>
-        <input type="text" name="itemName" required>
-        <br><br>
+    <br><br>
 
-        <label>Item Description:</label>
-        <textarea name="itemDescription" required></textarea>
-        <br><br>
+    <label>Item Description:</label>
+    <textarea name="itemDescription" required></textarea>
 
-        <button type="submit">Submit</button>
+    <br><br>
 
-    </form>
+    <button type="submit">Submit</button>
+
+</form>
 
 </body>
 </html>
